@@ -1,0 +1,210 @@
+/* WebNexa — base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #111827; line-height: 1.6; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button, input, textarea { font: inherit; }
+button { border: none; cursor: pointer; }
+
+/* ========================================
+   Navbar
+   ======================================== */
+
+.navbar {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #e8edf3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(14px);
+}
+
+.nav-container {
+    width: min(1180px, 92%);
+    min-height: 78px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.20);
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: #111827;
+}
+
+.logo-text span {
+    color: #4f46e5;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-links a {
+    position: relative;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: #4f46e5;
+    transform: translateY(-1px);
+}
+
+.nav-links a.active {
+    color: #111827;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 2px;
+    border-radius: 20px;
+    background: #4f46e5;
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.nav-button:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.20);
+}
+
+.menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #f1f5f9;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-btn span {
+    width: 19px;
+    height: 2px;
+    border-radius: 10px;
+    background: #111827;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.mobile-menu {
+    display: none;
+    width: min(1180px, 92%);
+    margin: auto;
+    padding: 10px 0 22px;
+}
+
+.mobile-menu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 3px;
+    border-bottom: 1px solid #edf1f5;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-menu > a:hover {
+    color: #4f46e5;
+}
+
+.mobile-menu .mobile-contact {
+    justify-content: center;
+    margin-top: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #111827;
+    color: #ffffff;
+    gap: 8px;
+}
+
+.mobile-menu .mobile-contact:hover {
+    color: #ffffff;
+    background: #4f46e5;
+}
+
+.navbar.menu-open .mobile-menu {
+    display: block;
+}
+
+.navbar.menu-open .menu-btn span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.navbar.menu-open .menu-btn span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar.menu-open .menu-btn span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 850px) {
+    .nav-links { gap: 20px; }
+    .nav-button { padding: 11px 14px; }
+}
+
+@media (max-width: 700px) {
+    .nav-container { min-height: 70px; }
+    .logo-mark { width: 37px; height: 37px; border-radius: 11px; }
+    .logo-text { font-size: 20px; }
+    .nav-links,
+    .nav-button { display: none; }
+    .menu-btn { display: flex; }
+}
